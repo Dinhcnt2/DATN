@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookStore</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FF99CC, #FF0033);
+        }
+
+
+        .navbar {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+
+        .search-box {
+            border-radius: 30px;
+            padding-left: 15px;
+        }
+
+        #goiY {
+            max-height: 300px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+
+        <div class="container">
+
+            <!-- LOGO -->
+            <a class="navbar-brand logo" asp-controller="Home" asp-action="Index">
+                📚 BookStore
+            </a>
+
+            <!-- BUTTON MOBILE -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- MENU -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <!-- LEFT MENU -->
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Sach" asp-action="Index">Sách</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="GioHang" asp-action="Index">🛒 Giỏ hàng</a>
+                    </li>
+                </ul>
+
+                <!-- SEARCH -->
+                <div class="position-relative me-3" style="width:300px;">
+                    <form asp-controller="Sach" asp-action="TimKiem">
+                        <input id="searchBox"
+                               class="form-control search-box"
+                               type="search"
+                               name="keyword"
+                               placeholder="🔍 Tìm sách..."
+                               autocomplete="off" />
+                    </form>
+
+                    <div id="goiY"
+                         class="list-group position-absolute w-100"
+                         style="z-index:999;">
+                    </div>
+                </div>
+
+                <!-- USER -->
+                <ul class="navbar-nav">
+
+                    @if (Context.Session.GetString("TenNguoiDung") == null)
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-light me-2"
+                               asp-controller="TaiKhoan"
+                               asp-action="DangNhap">Đăng nhập</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-warning"
+                               asp-controller="TaiKhoan"
+                               asp-action="DangKy">Đăng ký</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item mt-2 me-2 text-white">
+                            Xin chào: <b>@Context.Session.GetString("TenNguoiDung")</b>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-dark"
+                               asp-controller="TaiKhoan"
+                               asp-action="DangXuat">Đăng xuất</a>
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENT (QUAN TRỌNG - KHÔNG ĐƯỢC XÓA) -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center">
+        <p>“Đọc sách là một cuộc trò chuyện. Tất cả các cuốn sách đều nói. Nhưng một cuốn sách hay cũng biết lắng nghe.” – Mark Haddon </p>
+    </footer>
+
+    <!-- JS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SEARCH REALTIME -->
+    <script>
+        $("#searchBox").keyup(function () {
+
+            var keyword = $(this).val();
+
+            if (keyword.length === 0) {
+                $("#goiY").html("");
+                return;
+            }
+
+            $.get("/Sach/TimKiemAjax", { keyword: keyword }, function (data) {
+
+                var html = "";
+
+                data.forEach(function (item) {
+                    html += `
+                        <a href="/Sach/ChiTiet/${item.id}"
+                           class="list-group-item list-group-item-action">
+
+                            <img src="/images/${item.anh}"
+                                 width="40"
+                                 style="margin-right:10px" />
+
+                            ${item.ten} - ${item.gia} đ
+                        </a>
+                    `;
+                });
+
+                $("#goiY").html(html);
+            });
+        });
+    </script>
+
+</body>
+</html>

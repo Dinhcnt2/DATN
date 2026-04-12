@@ -1,0 +1,75 @@
+﻿@model List<VVD_2210900012_DATN.Models.GioHangChiTiet>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+
+    decimal tong = Model != null && Model.Any() ? Model.Sum(x => x.ThanhTien) : 0;
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">🛒 Giỏ hàng của bạn</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning">
+            Giỏ hàng đang trống
+        </div>
+
+        <a href="/Home/Index" class="btn btn-primary">
+            ⬅ Tiếp tục mua hàng
+        </a>
+    }
+    else
+    {
+        <!-- BẢNG  -->
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Biến thể ID</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.BienTheId</td>
+                        <td>@item.SoLuong</td>
+                        <td>@String.Format("{0:N0}", item.DonGia) đ</td>
+                        <td class="text-danger fw-bold">
+                            @String.Format("{0:N0}", item.ThanhTien) đ
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!--  TỔNG TIỀN  -->
+        <div class="text-end mt-3">
+            <h4>
+                Tổng tiền:
+                <span class="text-danger">
+                    @String.Format("{0:N0}", tong) đ
+                </span>
+            </h4>
+        </div>
+
+        
+        <div class="mt-3 d-flex justify-content-between">
+
+            <a href="/Home/Index" class="btn btn-secondary">
+                ⬅ Tiếp tục mua
+            </a>
+
+            
+            <a href="/DonHang/ThanhToan" class="btn btn-success">
+                Thanh toán
+            </a>
+
+        </div>
+    }
+</div>

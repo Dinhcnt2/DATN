@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Thông tin thanh toán</h2>
+
+    <form method="post" action="/DonHang/ThanhToan">
+
+        <div class="mb-3">
+            <label>Họ tên</label>
+            <input name="hoTen" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Số điện thoại</label>
+            <input name="soDienThoai" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Địa chỉ</label>
+            <input name="diaChi" class="form-control" required />
+        </div>
+
+        <button class="btn btn-success w-100">
+            Xác nhận đặt hàng
+        </button>
+
+    </form>
+
+</div>

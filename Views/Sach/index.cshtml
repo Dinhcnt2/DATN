@@ -1,0 +1,45 @@
+﻿@model IEnumerable<dynamic>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">🔥 Sách bán chạy</h2>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm h-100">
+
+                    <img src="/images/@item.AnhBia"
+                         class="card-img-top"
+                         style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body text-center">
+
+                        <h6>@item.TenSach</h6>
+
+                        <p class="text-danger fw-bold">
+                            @item.Gia.ToString("N0") đ
+                        </p>
+
+                        <small class="text-muted">
+                            Đã bán: @item.SoLuongBan
+                        </small>
+
+                        <br /><br />
+
+                        <a href="/Sach/ChiTiet/@item.Id"
+                           class="btn btn-primary btn-sm w-100">
+                            Xem chi tiết
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>

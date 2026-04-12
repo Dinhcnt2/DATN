@@ -1,0 +1,142 @@
+﻿@model VVD_2210900012_DATN.Models.DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold">📦 Chi tiết đơn hàng</h3>
+        <a asp-action="Index" class="btn btn-secondary">
+            ⬅ Quay lại
+        </a>
+    </div>
+
+    <!-- CARD -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- LEFT -->
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Mã đơn:</strong>
+                        <span class="badge bg-dark">@Model.MaDonHangCode</span>
+                    </p>
+
+                    <p><strong>Khách hàng:</strong> @Model.HoTen</p>
+
+                    <p>
+                        <strong>SĐT:</strong>
+                        <span class="text-muted">@Model.SoDienThoai</span>
+                    </p>
+
+                    <p><strong>Địa chỉ:</strong> @Model.DiaChi</p>
+
+                    <p>
+                        <strong>Phương thức thanh toán:</strong>
+                        <span class="badge bg-info">
+                            @Model.PhuongThucThanhToan
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Trạng thái thanh toán:</strong>
+                        <span class="badge bg-warning text-dark">
+                            @Model.TrangThaiThanhToan
+                        </span>
+                    </p>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Tổng tiền:</strong>
+                        <span class="text-danger fw-bold fs-5">
+                            @String.Format("{0:N0}", Model.TongTien) đ
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Phí vận chuyển:</strong>
+                        @String.Format("{0:N0}", Model.PhiVanChuyen) đ
+                    </p>
+
+                    <p>
+                        <strong>Trạng thái đơn:</strong>
+
+                        @if (Model.TrangThai == "ChoXacNhan")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                ⏳ Chờ xác nhận
+                            </span>
+                        }
+                        else if (Model.TrangThai == "DaXacNhan")
+                        {
+                            <span class="badge bg-success">
+                                ✔ Đã xác nhận
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @Model.TrangThai
+                            </span>
+                        }
+
+                    </p>
+
+                    <p>
+                        <strong>Ngày đặt:</strong>
+                        @Model.NgayDat?.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+
+                    <p>
+                        <strong>Cập nhật:</strong>
+                        @Model.NgayCapNhat?.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- GHI CHÚ -->
+            <div>
+                <h5>📝 Ghi chú</h5>
+                <p class="text-muted">
+                    @(string.IsNullOrEmpty(Model.GhiChu) ? "Không có ghi chú" : Model.GhiChu)
+                </p>
+            </div>
+
+            <!-- ACTION -->
+            <div class="mt-4 d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.MaDonHang"
+                   class="btn btn-warning">
+                    ✏️ Sửa
+                </a>
+
+                @if (Model.TrangThai == "ChoXacNhan")
+                {
+                    <a asp-action="XacNhan"
+                       asp-route-id="@Model.MaDonHang"
+                       class="btn btn-success">
+                        ✔ Xác nhận
+                    </a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
